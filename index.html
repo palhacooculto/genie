@@ -493,6 +493,31 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
 }
 @media (prefers-reduced-motion:reduce){.bf-trilho,.bf-card,.bf-pct,.bf-selo,body.bf .caixa,.ck-bf,.bf-faixa::after,.bf-tag::after{animation:none}}
 </style>
+<style id="igdm-css">
+.igdm{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;text-decoration:none;-webkit-tap-highlight-color:transparent;animation:igdm-in .7s cubic-bezier(.16,1,.3,1) 1.1s both;transition:bottom .35s cubic-bezier(.16,1,.3,1)}
+.igdm-txt{display:block;white-space:nowrap;line-height:1;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s,background .25s}
+.igdm-bola{position:relative;flex:0 0 auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.igdm-ig{position:relative;z-index:2;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
+.igdm-ig .igdm-pt{fill:currentColor;stroke:none}
+.igdm:hover .igdm-bola,.igdm:focus-visible .igdm-bola{transform:scale(1.08)}
+.igdm:hover .igdm-txt,.igdm:focus-visible .igdm-txt{transform:translateX(-4px)}
+@keyframes igdm-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .igdm{right:14px;bottom:14px;gap:8px}
+  .igdm-txt{font-size:13px!important;padding:11px 14px!important}
+  .igdm-bola{width:54px;height:54px}
+  .igdm-ig{width:25px;height:25px}
+}
+@media (prefers-reduced-motion:reduce){.igdm,.igdm *,.igdm *::before,.igdm *::after{animation:none!important;transition:none!important}}
+
+.igdm-txt{font-family:var(--f-txt);font-size:15px;font-weight:500;letter-spacing:-.005em;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:15px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.igdm:hover .igdm-txt{border-color:#3a3a3a;background:var(--chip)}
+.igdm-bola{background:var(--ink);color:var(--acink);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:igdm-anel 3.2s ease-out 2s infinite}
+.igdm-estrela{position:absolute;z-index:3;top:-3px;right:-3px;width:17px;height:17px;color:var(--ink);filter:drop-shadow(0 0 6px rgba(255,255,255,.55));animation:igdm-estrela 4.8s ease-in-out infinite}
+@keyframes igdm-anel{0%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 0 rgba(245,245,245,.32)}70%,100%{box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 16px rgba(245,245,245,0)}}
+@keyframes igdm-estrela{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(.78)}}
+@media (max-width:720px){body:has(.barra.on) .igdm{bottom:calc(94px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 <script>var BF_FIM=new Date('2026-11-27T23:59:59-03:00').getTime();if(Date.now()<BF_FIM)document.body.classList.add('bf');</script>
@@ -921,5 +946,8 @@ const ORIGEM = (function(){
   },{threshold:.45});io2.observe(cx)}
 })();
 </script>
+
+<!-- botão flutuante: dúvidas → DM do Instagram -->
+<a class="igdm" href="https://ig.me/m/palhacooculto" target="_blank" rel="noopener" aria-label="Dúvidas? Fale com nossa equipe pelo Instagram"><span class="igdm-txt">Dúvidas? Fale com nossa equipe</span><span class="igdm-bola"><svg class="igdm-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="igdm-pt" cx="17.4" cy="6.6" r="1.15"/></svg><svg class="igdm-estrela" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
 </body>
 </html>
