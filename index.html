@@ -324,6 +324,28 @@ body.ck-aberto{overflow:hidden}
 .hero .preco-mini b{font-size:1.45rem}
 @media (prefers-reduced-motion:reduce){.hero .acoes .btn-pri,.hero .acoes .btn-pri::after{animation:none}}
 
+/* relatos dos alunos */
+.relatos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4)}
+.relato{padding:0;border:1px solid var(--line);border-radius:var(--r-media);overflow:hidden;background:var(--chip);cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
+.relato img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.relato:hover{transform:translateY(-4px);border-color:rgba(57,255,106,.6);box-shadow:0 12px 34px -12px rgba(57,255,106,.35)}
+.relatos:not(.abertos) .extra{display:none}
+.relatos-mais{display:flex;justify-content:center;margin-top:var(--s6)}
+.relatos-mais .btn{background:transparent;color:var(--ink);border-color:#3A3A3A}
+.relatos-mais .btn:hover{border-color:#39FF6A;color:#39FF6A}
+.relatos.abertos+.relatos-mais{display:none}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-height:92vh;max-width:92vw;width:auto;height:auto;border-radius:14px;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;cursor:pointer;display:grid;place-items:center;font:400 28px/1 var(--f-txt);transition:background .2s}
+.lb button:hover{background:rgba(57,255,106,.22);border-color:#39FF6A}
+.lb-x{top:18px;right:18px;width:46px;height:46px}
+.lb-a{top:50%;width:52px;height:52px;transform:translateY(-50%);font-size:34px!important;padding-bottom:4px}
+.lb-p{left:max(16px,calc(50% - 46vh*9/16 - 84px))}.lb-n{right:max(16px,calc(50% - 46vh*9/16 - 84px))}
+.lb-c{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:13px;color:#8C8C8C}
+@media (max-width:1000px){.relatos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:720px){.relatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.relatos:not(.abertos) .relato:nth-child(n+7){display:none}
+  .lb-a{top:auto;bottom:14px;transform:none}.lb-p{left:16px}.lb-n{right:16px}.lb img{max-height:80vh}}
 /* botões de compra discretos entre as seções */
 .mini-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:44px}
 .btn-mini{background:rgba(57,255,106,.08);color:#F5F5F5;border:1px solid #39FF6A;padding:12px 24px;font-size:.98rem;gap:10px;
@@ -706,6 +728,62 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
   </div>
 </section>
 
+<section class="bloco" id="relatos">
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Quem já usa o Genie, conta.<br>Relatos reais dos alunos.</h2>
+      <p>Prints que os alunos mandaram na comunidade. Clique em um relato pra ver inteiro.</p>
+    </div>
+    <div class="relatos rv">
+      <button class="relato" type="button" data-i="0"><img src="relatos/4.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="1"><img src="relatos/3.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="2"><img src="relatos/5.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="3"><img src="relatos/12.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="4"><img src="relatos/11.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="5"><img src="relatos/15.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="6"><img src="relatos/16.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="7"><img src="relatos/20.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="8"><img src="relatos/32.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato" type="button" data-i="9"><img src="relatos/1.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="10"><img src="relatos/34.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="11"><img src="relatos/35.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="12"><img src="relatos/36.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="13"><img src="relatos/37.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="14"><img src="relatos/38.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="15"><img src="relatos/39.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="16"><img src="relatos/40.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="17"><img src="relatos/41.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="18"><img src="relatos/42.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="19"><img src="relatos/2.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="20"><img src="relatos/6.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="21"><img src="relatos/7.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="22"><img src="relatos/08-brunin.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="23"><img src="relatos/8.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="24"><img src="relatos/9.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="25"><img src="relatos/10.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="26"><img src="relatos/12-guilherme.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="27"><img src="relatos/13.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="28"><img src="relatos/14.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="29"><img src="relatos/17.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="30"><img src="relatos/21.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="31"><img src="relatos/22.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="32"><img src="relatos/23.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="33"><img src="relatos/24.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="34"><img src="relatos/25.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="35"><img src="relatos/26.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="36"><img src="relatos/27.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="37"><img src="relatos/28.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="38"><img src="relatos/29.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="39"><img src="relatos/30.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="40"><img src="relatos/31.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      <button class="relato extra" type="button" data-i="41"><img src="relatos/33.webp" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+    </div>
+    <div class="relatos-mais rv"><button class="btn btn-sec" type="button" id="relatos-mais">Ver todos os 42 relatos</button></div>
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden><button class="lb-x" type="button" aria-label="Fechar">×</button><button class="lb-a lb-p" type="button" aria-label="Anterior">‹</button><img alt="Relato de aluno do Genie"><button class="lb-a lb-n" type="button" aria-label="Próximo">›</button><span class="lb-c mono"></span></div>
 <section class="oferta" id="oferta">
   <div class="wrap oferta-grid">
     <div>
@@ -960,6 +1038,25 @@ const ORIGEM = (function(){
 })();
 </script>
 
+<script>
+// relatos: ver mais + ampliar
+(function(){
+  var g=document.querySelector('.relatos');if(!g)return;
+  var bt=document.getElementById('relatos-mais'),lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.lb-c');
+  var it=[].slice.call(g.querySelectorAll('.relato')),i=0,x0=null;
+  bt.addEventListener('click',function(){g.classList.add('abertos')});
+  function mostra(k){i=(k+it.length)%it.length;im.src=it[i].querySelector('img').src;ct.textContent=(i+1)+' / '+it.length}
+  function fecha(){lb.hidden=true;document.documentElement.style.overflow=''}
+  it.forEach(function(b,k){b.addEventListener('click',function(){mostra(k);lb.hidden=false;document.documentElement.style.overflow='hidden'})});
+  lb.querySelector('.lb-p').onclick=function(e){e.stopPropagation();mostra(i-1)};
+  lb.querySelector('.lb-n').onclick=function(e){e.stopPropagation();mostra(i+1)};
+  lb.querySelector('.lb-x').onclick=fecha;
+  lb.addEventListener('click',function(e){if(e.target===lb)fecha()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight')mostra(i+1);if(e.key==='ArrowLeft')mostra(i-1)});
+  lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)mostra(i+(d<0?1:-1));x0=null});
+})();
+</script>
 <!-- botão flutuante: dúvidas → DM do Instagram -->
 <a class="igdm" href="https://ig.me/m/palhacooculto" target="_blank" rel="noopener" aria-label="Dúvidas? Fale com nossa equipe pelo Instagram"><span class="igdm-txt">Dúvidas? Fale com nossa equipe</span><span class="igdm-bola"><svg class="igdm-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="igdm-pt" cx="17.4" cy="6.6" r="1.15"/></svg><svg class="igdm-estrela" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
 <script>
