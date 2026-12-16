@@ -323,8 +323,9 @@ body.ck-aberto{overflow:hidden}
 .btn-mini .seta{color:#39FF6A;display:inline-block;transition:transform .2s,color .2s}
 .btn-mini:hover .seta{color:#03200C;transform:translateX(3px)}
 /* estrelinhas do Genie pipocando em volta dos botões (#8 de modelos-botao-mini.html) */
-.mini-cta .sp{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 0 4px #39FF6A)}
-.mini-cta .sp svg{width:100%;height:100%;display:block}
+.hero .acoes{position:relative}
+.mini-cta .sp,.hero .acoes .sp{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 0 4px #39FF6A)}
+.mini-cta .sp svg,.hero .acoes .sp svg{width:100%;height:100%;display:block}
 .mini-preco{font-size:.92rem;color:var(--mut)}.mini-preco b{color:var(--ink);font-weight:600}
 @media (max-width:760px){.mini-cta{margin-top:28px;gap:10px;flex-direction:column}}
 
@@ -953,26 +954,26 @@ const ORIGEM = (function(){
 <!-- botão flutuante: dúvidas → DM do Instagram -->
 <a class="igdm" href="https://ig.me/m/palhacooculto" target="_blank" rel="noopener" aria-label="Dúvidas? Fale com nossa equipe pelo Instagram"><span class="igdm-txt">Dúvidas? Fale com nossa equipe</span><span class="igdm-bola"><svg class="igdm-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="igdm-pt" cx="17.4" cy="6.6" r="1.15"/></svg><svg class="igdm-estrela" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span></a>
 <script>
-// estrelinhas do Genie em volta dos botões entre as seções (só nos que estão na tela)
+// estrelinhas do Genie em volta dos botões de compra (topo + entre as seções; só nos que estão na tela)
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
   var STAR='<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg>';
-  var vis=new Set(),quente=null,tk=0;
+  var vis=new Set(),quente=null,tk=0,ALVO=new Map();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)})});
-  document.querySelectorAll('.mini-cta').forEach(function(c){
-    var b=c.querySelector('.btn-mini');if(!b)return;io.observe(c);
-    b.addEventListener('mouseenter',function(){quente=c});b.addEventListener('mouseleave',function(){quente=null});
-  });
+  function liga(c,b,k){if(!c||!b)return;ALVO.set(c,{b:b,k:k});io.observe(c);
+    b.addEventListener('mouseenter',function(){quente=c});b.addEventListener('mouseleave',function(){quente=null});}
+  document.querySelectorAll('.mini-cta').forEach(function(c){liga(c,c.querySelector('.btn-mini'),1)});
+  var ha=document.querySelector('.hero .acoes');if(ha)liga(ha,ha.querySelector('.btn-pri'),1.35);
   setInterval(function(){
     if(document.hidden)return;tk++;
     vis.forEach(function(c){
       if(c!==quente&&tk%2)return;
-      var b=c.querySelector('.btn-mini');if(!b.offsetParent)return;
+      var a=ALVO.get(c),b=a.b,k=a.k;if(!b.offsetParent)return;
       var cr=c.getBoundingClientRect(),br=b.getBoundingClientRect(),R=Math.random;
-      var s=document.createElement('span');s.className='sp';s.innerHTML=STAR;var sz=7+R()*9;s.style.width=s.style.height=sz+'px';
+      var s=document.createElement('span');s.className='sp';s.innerHTML=STAR;var sz=(7+R()*9)*k;s.style.width=s.style.height=sz+'px';
       var x,y,ox=br.left-cr.left,oy=br.top-cr.top;
-      if(R()<.5){x=ox+R()*br.width;y=oy+(R()<.5?-12-R()*14:br.height+2+R()*12)}
-      else{x=ox+(R()<.5?-16-R()*16:br.width+4+R()*16);y=oy+R()*br.height}
+      if(R()<.5){x=ox+R()*br.width;y=oy+(R()<.5||c===ha?(-12-R()*14)*k:br.height+(2+R()*12)*k)}
+      else{x=ox+(R()<.5?(-16-R()*16)*k:br.width+(4+R()*16)*k);y=oy+R()*br.height}
       s.style.left=x+'px';s.style.top=y+'px';s.style.color=R()<.35?'#fff':'#39FF6A';c.appendChild(s);
       s.animate([{transform:'scale(0) rotate(0)',opacity:0},{transform:'scale(1.1) rotate(-60deg)',opacity:1,offset:.35},{transform:'translateY(-14px) scale(0) rotate(-150deg)',opacity:0}],
         {duration:900+R()*500,easing:'ease-out'}).onfinish=function(){s.remove()};
