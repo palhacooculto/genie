@@ -43,7 +43,7 @@ src="https://www.facebook.com/tr?id=2212799862784805&ev=PageView&noscript=1"
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://genieytb.com/og.jpg">
 <meta name="description" content="O Genie roda dentro do Hermes: caça vídeos que explodiram em canais pequenos, produz no estilo de cada canal, agenda no YouTube e mostra quanto cada canal rende.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Poppins:wght@600&display=swap">
@@ -51,7 +51,7 @@ src="https://www.facebook.com/tr?id=2212799862784805&ev=PageView&noscript=1"
 :root{
   color-scheme:dark;
   /* tokens = tema Monocromo do próprio Genie (genie-tema.js) */
-  --bg:#0A0A0A; --panel:#121212; --chip:#1C1C1C; --line:#262626; --mut:#8C8C8C; --soft:#B5B5B5; --ink:#F5F5F5; --ac:#FFFFFF; --acink:#0A0A0A;
+  --bg:#000000; --panel:#0D0D0D; --chip:#161616; --line:#2A2A2A; --mut:#A8A8A8; --soft:#D9D9D9; --ink:#FFFFFF; --ac:#FFFFFF; --acink:#000000;
   --f-txt:Geist,system-ui,sans-serif; --f-mono:'Geist Mono',ui-monospace,monospace;
   /* escala 1.25 */
   --t-xs:.8rem; --t-sm:.9rem; --t-md:1.0625rem; --t-lg:1.25rem; --t-xl:1.5625rem; --t-2xl:clamp(1.9rem,3.2vw,2.45rem); --t-3xl:clamp(2.5rem,5.4vw,4.3rem);
@@ -76,6 +76,10 @@ p{margin:0;text-wrap:pretty}
 .logo{display:inline-flex;align-items:center;font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo .li{position:relative;display:inline-block}
 .logo .li svg{position:absolute;left:var(--sx,50%);top:-.08em;width:.36em;height:.36em;transform:translateX(-50%)}
+/* topo: só o "g" com a estrelinha (igual ao ícone do app) */
+.logo-g{position:relative;font-size:38px;padding-right:.45em;line-height:1}
+.logo-g .g{display:block;transform:translateY(-.06em)}
+.logo-g svg{position:absolute;left:.615em;top:-.01em;width:.41em;height:.41em}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:var(--r-ctl);padding:15px 26px;font:600 1rem/1 var(--f-txt);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
@@ -87,7 +91,7 @@ p{margin:0;text-wrap:pretty}
 .btn:hover .seta{transform:translateX(3px)}
 
 /* topo = a barra do próprio Genie */
-.top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.94);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line)}
 .top .wrap{height:64px;display:flex;align-items:center;gap:40px}
 .abas{display:flex;gap:28px;height:100%}
 .abas a{position:relative;display:flex;align-items:center;color:var(--mut);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s ease}
@@ -244,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:v
 footer .logo{font-size:20px;color:var(--mut)}
 
 /* barra de compra no celular */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:var(--s3);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,10,10,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:var(--s3);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
 .barra.on{transform:none}
 .barra b{font-size:var(--t-lg)}
 .barra span{display:block;font-size:var(--t-xs);color:var(--mut)}
@@ -257,7 +261,7 @@ footer .logo{font-size:20px;color:var(--mut)}
 
 
 /* bloco padrão: título grande em 2 linhas + print embaixo */
-.bloco{padding:var(--s10) 0 0}
+.bloco{padding:calc(var(--s10) * .6) 0 0}
 .bloco .cab{margin-bottom:var(--s7);display:flex;flex-direction:column;gap:var(--s4)}
 .bloco h2{font-size:var(--t-2xl);max-width:none;line-height:1.12}
 .bloco h2 em{font-style:normal;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
@@ -327,9 +331,28 @@ body.ck-aberto{overflow:hidden}
 .top .btn{padding:11px 18px;font-size:.9rem}
 .faq-ig{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between}
 .faq-ig p{color:var(--soft)}
-@media (max-width:1100px){.top .btn-ig span{display:none}.top .btn-ig{padding:11px}}
+/* faq em duas colunas de caixas (modelos-faq.html #1) */
+.faq-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s7)}
+.faq-cab p{color:var(--mut);max-width:42ch}
+.faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.faq-col{display:flex;flex-direction:column;gap:14px}
+.faq-cols details{border:1px solid var(--line)!important;border-radius:14px;background:var(--panel);transition:border-color .2s,background .2s}
+.faq-cols details:hover{border-color:#3A3A3A!important}
+.faq-cols details[open]{border-color:rgba(57,255,106,.55)!important;background:#0A120C}
+.faq-cols summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-size:1.0625rem}
+.faq-cols summary::after{display:none}
+.faq-cols .mais{width:22px;height:22px;flex:0 0 22px;position:relative;color:var(--mut);transition:transform .3s,color .2s}
+.faq-cols .mais::before,.faq-cols .mais::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-cols .mais::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-cols details[open] .mais{color:#39FF6A;transform:rotate(45deg)}
+.faq-cols .resp{padding:0 24px 22px;color:var(--soft)}
+.faq-cols .resp p{padding:0;max-width:none}
+.faq-cols .resp p+p,.faq-cols .resp ul+p{margin-top:10px}
+.faq .faq-ig{border-top:0;margin-top:var(--s6);padding-top:0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--s3)}
+@media (max-width:760px){.faq-cols{display:flex;flex-direction:column;align-items:stretch}.faq-col{display:contents}.faq-cols summary{padding:18px 18px}.faq-cols .resp{padding:0 18px 18px}}
+@media (max-width:1180px){.top .btn-ig span{display:none}.top .btn-ig{padding:11px}}
+@media (max-width:1240px){.top .abas{gap:20px}}
 @media (max-width:1040px){.top .abas{display:none}}
-@media (max-width:1180px){.top .abas{gap:18px}}
 
 /* entrada do topo: poeira de luz forma a estrela (#7) — animada por JS logo abaixo do hero */
 .hero.intro .logo-hero,.hero.intro h1,.hero.intro .lead,.hero.intro .cadeia li,.hero.intro .acoes{opacity:0}
@@ -377,6 +400,15 @@ body.ck-aberto{overflow:hidden}
 @media (max-width:1000px){.relatos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:720px){.relatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.relatos .pag{gap:var(--s3)}
   .lb-a{top:auto;bottom:14px;transform:none}.lb-p{left:16px}.lb-n{right:16px}.lb img{max-height:80vh}}
+/* barra de progresso da rolagem: branca com reflexo correndo e ponta brilhando */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;--p:0}
+.prog i{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0);
+  background:linear-gradient(90deg,#C9C9C9 0%,#FFFFFF 25%,#DADADA 50%,#FFFFFF 75%,#C9C9C9 100%);background-size:280px 100%;animation:prog-brilho 2.2s linear infinite;
+  box-shadow:0 0 6px rgba(255,255,255,.35)}
+.prog b{position:absolute;top:50%;left:calc(var(--p) * 100%);width:54px;height:6px;transform:translate(-100%,-50%);border-radius:99px;
+  background:radial-gradient(closest-side at 92% 50%,rgba(255,255,255,.8),rgba(255,255,255,.25) 50%,transparent);filter:blur(1.5px);opacity:min(.85,calc(var(--p) * 40))}
+@keyframes prog-brilho{to{background-position:280px 0}}
+@media (prefers-reduced-motion:reduce){.prog i{animation:none}}
 /* botões de compra discretos entre as seções */
 .mini-cta{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:44px}
 .btn-mini{background:rgba(57,255,106,.08);color:#F5F5F5;border:1px solid #39FF6A;padding:12px 24px;font-size:.98rem;gap:10px;
@@ -394,14 +426,14 @@ body.ck-aberto{overflow:hidden}
 .btn-faq{white-space:nowrap}
 html{scroll-behavior:smooth}
 #faq{scroll-margin-top:80px}
-@media (max-width:860px){.top .btn-faq{padding:11px 12px;font-size:.82rem}}
+@media (max-width:760px){.top .btn-faq{padding:11px 12px;font-size:.82rem}}
 .btn-faq .faq-c{display:none}
 .top .btn{white-space:nowrap}
 @media (max-width:520px){.btn-faq .faq-l{display:none}.btn-faq .faq-c{display:inline}.top .top-acoes{gap:6px}.top .btn{padding:10px 12px;font-size:.8rem}.top .btn-ig{padding:10px}}
 
-/* respiro entre a última seção (Relatos) e a oferta (fundo claro) */
-#relatos{padding-bottom:calc(var(--s10) - 40px) !important}
-@media (max-width:720px){#relatos{padding-bottom:72px !important}}
+/* respiro entre a última seção (Painel) e a oferta (fundo claro) */
+#painel{padding-bottom:calc(var(--s10) - 40px) !important}
+@media (max-width:720px){#painel{padding-bottom:72px !important}}
 
 /* borda branca arredondada nas prints */
 img.tela{border:3px solid #F5F5F5 !important;border-radius:18px !important;box-shadow:none !important}
@@ -589,16 +621,15 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
 <body>
 <script>var BF_FIM=new Date('2026-11-27T23:59:59-03:00').getTime();if(Date.now()<BF_FIM)document.body.classList.add('bf');</script>
 
+<div class="prog" aria-hidden="true"><i></i><b></b></div>
 <header class="top">
   <a class="bf-faixa so-bf" href="#oferta" aria-label="Black Friday: 20% de desconto, R$187 a menos"><div class="bf-trilho"><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div><div class="bf-grupo" aria-hidden="true"><span>Black Friday</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>20% OFF</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>-R$187 de desconto</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg><span>Acaba em <span class="cd" data-cd="curto">--</span></span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></div></div></a>
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="genie">gen<span class="li" id="logo-i">ı<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></span>e</a>
-    <nav class="abas" aria-label="Abas do Genie">
-      <a href="#ideias">Ideias</a>
-      <a href="#moldes">Moldes</a>
-      <a href="#upload">Upload</a>
-      <a href="#painel">Painel</a>
-      <a href="#relatos">Depoimentos</a>
+    <a class="logo logo-g" href="#topo" aria-label="genie"><span class="g">g</span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C56 44 56 44 100 50C56 56 56 56 50 100C44 56 44 56 0 50C44 44 44 44 50 0Z"/></svg></a>
+    <nav class="abas" aria-label="Seções">
+      <a href="#estilos">Estilos</a>
+      <a href="#relatos">Resultados</a>
+      <a href="#ideias">Como funciona</a>
     </nav>
     <div class="top-acoes">
       <a class="btn btn-sec btn-faq" href="#faq"><span class="faq-l">Perguntas Frequentes</span><span class="faq-c">FAQ</span></a>
@@ -680,29 +711,7 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
 </script>
 
 
-<section class="bloco" id="ideias" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Ache o vídeo que já explodiu.<br>Em qualquer nicho.</h2>
-      <p>Você escreve o nicho e clica em Caçar. O Genie caça por todo YouTube e devolve vídeos que bombaram muito acima da média.</p>
-    </div>
-    <img class="tela rv" src="img/ideas-zoom.webp" width="1600" height="856" loading="lazy" alt="Caçada com vídeos gringos de vários nichos e o multiplicador de outlier de cada um">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
-<section class="bloco" id="moldes" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Cada canal tem o seu molde.<br>O Genie nunca esquece o estilo.</h2>
-      <p>Nicho, tom, edição, thumbnail e produto de cada canal ficam guardados. Todo vídeo segue o molde do jeito que você mandar.</p>
-    </div>
-    <img class="tela rv" src="img/moldes-ficha.webp" width="2000" height="1313" loading="lazy" alt="Molde do canal Gatos em Casa: nicho, objetivo, edição, thumbnail, produto e o estilo de edição escolhido">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
-<section class="bloco bloco-estilos">
+<section class="bloco bloco-estilos" id="estilos" data-aba>
   <div class="wrap">
     <div class="cab rv">
       <h2>O Genie consegue aprender a editar em <em>qualquer</em> estilo.<br>Você manda, ele aprende.</h2>
@@ -728,43 +737,10 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
   </div>
 </section>
 
-<section class="bloco" id="upload" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Escolha o molde e clique em Produzir.<br>O Genie faz o vídeo inteiro.</h2>
-      <p>Roteiro, voz, edição e thumbnail, tudo no estilo que <b>VOCÊ</b> decidir!</p>
-    </div>
-    <img class="tela rv" src="img/producao.webp" width="2000" height="1250" loading="lazy" alt="Aba Produção com vídeos sendo produzidos e o menu de escolher o molde aberto">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
-<section class="bloco" id="fila" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Ao final da produção, tudo feito pra você.<br>Título, Thumbnail, Descrição, Tags Virais.</h2>
-      <p>Seu único trabalho → clicar em <b>Upload</b>.</p>
-    </div>
-    <img class="tela rv" src="img/upload.webp" width="2000" height="1246" loading="lazy" alt="Fila de Upload com vídeos de vários canais, cada um com thumb, título e data programada">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
-<section class="bloco" id="painel" data-aba>
-  <div class="wrap">
-    <div class="cab rv">
-      <h2>Painel completo com todos seus canais.<br>Administre com facilidade.</h2>
-      <p>Views, inscritos, AdSense, vendas e parcerias de cada canal, atualizados todo dia.</p>
-    </div>
-    <img class="tela rv" src="img/painel.webp" width="2000" height="1250" loading="lazy" alt="Painel com receita total no topo e um card por canal">
-    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
-  </div>
-</section>
-
 <section class="bloco" id="relatos" data-aba>
   <div class="wrap">
     <div class="cab rv">
-      <h2>Quem já usa o Genie, conta.<br>Relatos reais dos alunos.</h2>
+      <h2>Qual o resultado de quem usa o Genie?<br>Relatos reais dos alunos.</h2>
       <p>Prints que os alunos mandaram na comunidade. Clique em um relato pra ver inteiro.</p>
     </div>
     <div class="relatos rv">
@@ -817,7 +793,62 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
 </section>
 
 <div class="lb" id="lb" hidden><button class="lb-x" type="button" aria-label="Fechar">×</button><button class="lb-a lb-p" type="button" aria-label="Anterior">‹</button><img alt="Relato de aluno do Genie"><button class="lb-a lb-n" type="button" aria-label="Próximo">›</button><span class="lb-c mono"></span></div>
-<section class="oferta" id="oferta">
+<section class="bloco" id="ideias" data-aba>
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Ache o vídeo que já explodiu.<br>Em qualquer nicho.</h2>
+      <p>Você escreve o nicho e clica em Caçar. O Genie caça por todo YouTube e devolve vídeos que bombaram muito acima da média.</p>
+    </div>
+    <img class="tela rv" src="img/ideas-zoom.webp" width="1600" height="856" loading="lazy" alt="Caçada com vídeos gringos de vários nichos e o multiplicador de outlier de cada um">
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<section class="bloco" id="moldes" data-aba="ideias">
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Cada canal tem o seu molde.<br>O Genie nunca esquece o estilo.</h2>
+      <p>Nicho, tom, edição, thumbnail e produto de cada canal ficam guardados. Todo vídeo segue o molde do jeito que você mandar.</p>
+    </div>
+    <img class="tela rv" src="img/moldes-ficha.webp" width="2000" height="1313" loading="lazy" alt="Molde do canal Gatos em Casa: nicho, objetivo, edição, thumbnail, produto e o estilo de edição escolhido">
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<section class="bloco" id="upload" data-aba="ideias">
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Escolha o molde e clique em Produzir.<br>O Genie faz o vídeo inteiro.</h2>
+      <p>Roteiro, voz, edição e thumbnail, tudo no estilo que <b>VOCÊ</b> decidir!</p>
+    </div>
+    <img class="tela rv" src="img/producao.webp" width="2000" height="1250" loading="lazy" alt="Aba Produção com vídeos sendo produzidos e o menu de escolher o molde aberto">
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<section class="bloco" id="fila" data-aba="ideias">
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Ao final da produção, tudo feito pra você.<br>Título, Thumbnail, Descrição, Tags Virais.</h2>
+      <p>Seu único trabalho → clicar em <b>Upload</b>.</p>
+    </div>
+    <img class="tela rv" src="img/upload.webp" width="2000" height="1246" loading="lazy" alt="Fila de Upload com vídeos de vários canais, cada um com thumb, título e data programada">
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<section class="bloco" id="painel" data-aba="ideias">
+  <div class="wrap">
+    <div class="cab rv">
+      <h2>Painel completo com todos seus canais.<br>Administre com facilidade.</h2>
+      <p>Views, inscritos, AdSense, vendas e parcerias de cada canal, atualizados todo dia.</p>
+    </div>
+    <img class="tela rv" src="img/painel.webp" width="2000" height="1250" loading="lazy" alt="Painel com receita total no topo e um card por canal">
+    <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
+  </div>
+</section>
+
+<section class="oferta" id="oferta" data-aba="-">
   <div class="wrap oferta-grid">
     <div>
       <h2>Tudo que entra no Genie</h2>
@@ -849,21 +880,26 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
   </div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="wrap faq-grid">
-    <h2 class="rv">Perguntas antes de comprar</h2>
-    <div class="rv">
-      <details><summary>Precisa entender de IA pra usar?</summary><p>Não. Junto com o Genie você ganha acesso a aulas completas, desde a instalação até como utilizar a ferramenta da maneira certa.</p></details>
-      <details><summary>O Curso ensina a criar os Ebooks e Sites?</summary><p>Sim. Dentro do curso que vem junto ao Genie é ensinado passo a passo como criar bons ebooks que vendem de verdade, inclusive como criar os sites pra vender eles e hospedar totalmente de graça.</p></details>
-      <details><summary>Preciso ter um computador muito potente?</summary><p>Não. O Genie funciona tranquilamente em computadores medianos. Só tenha em mente que, quanto mais lento o computador, mais paciência será preciso para gerar os vídeos.</p></details>
-      <details><summary>Tem algum custo mensal além do Genie?</summary><p>Sim. O Genie é a ferramenta, e as IAs externas são a "gasolina" que ele usa pra rodar com qualidade. Mas não se assuste: nós da equipe do Genie já pensamos no workflow mais custo-benefício do mercado.</p><ul class="custos"><li><b>R$ 170/mês</b> = 200 a 400 vídeos</li><li><b>R$ 440/mês</b> = 600 a 1.200 vídeos</li></ul><p>Lembrando: é você quem decide quais IAs vai usar no workflow, podendo deixar esse custo ainda mais baixo.</p></details>
-      <details><summary>Cria vídeos em qualquer idioma?</summary><p>Sim. O Genie consegue criar vídeos em todos os idiomas.</p></details>
-      <details><summary>Tem algum suporte que pode me ajudar caso eu tenha dúvidas?</summary><p>Sim. Temos suporte oficial via Discord caso você tenha qualquer pergunta, fique em paz em relação a isso.</p></details>
-      <details><summary>Funciona com quantos canais?</summary><p>Não existe limite. Você pode criar quantos canais quiser. Aliás, temos aulas que guiam você a criar múltiplos canais com segurança.</p></details>
-      <details><summary>Minhas senhas ficam com alguém?</summary><p>Não. O Genie roda no seu PC. Você faz login numa janela separada do navegador e a IA nunca pede senha nem código no chat.</p></details>
-      <details><summary>Eu tenho acesso às atualizações ou tenho que pagar de novo?</summary><p>Aparece um aviso no topo do seu Genie sempre que lançamos uma atualização. É só clicar e pronto, zero custo extra. Comprou uma vez, tem acesso vitalício a todas as atualizações futuras.</p></details>
-      <div class="faq-ig"><p>Ficou com mais alguma dúvida? Nos chame no Instagram.</p><a class="btn btn-sec btn-ig" href="https://www.instagram.com/palhacooculto/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Chamar no Instagram</span></a></div>
+<section class="faq" id="faq" data-aba="-">
+  <div class="wrap">
+    <div class="faq-cab rv"><h2>Perguntas antes de comprar</h2></div>
+    <div class="faq-cols rv">
+      <div class="faq-col">
+        <details style="order:0"><summary>Precisa entender de IA pra usar?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não. Junto com o Genie você ganha acesso a aulas completas, desde a instalação até como utilizar a ferramenta da maneira certa.</p></div></details>
+        <details style="order:2"><summary>Preciso ter um computador muito potente?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não. O Genie funciona tranquilamente em computadores medianos. Só tenha em mente que, quanto mais lento o computador, mais paciência será preciso para gerar os vídeos.</p></div></details>
+        <details style="order:4"><summary>Tem algum custo mensal além do Genie?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. O Genie é a ferramenta, e as IAs externas são a "gasolina" que ele usa pra rodar com qualidade. Mas não se assuste: nós da equipe do Genie já pensamos no workflow mais custo-benefício do mercado.</p><ul class="custos"><li><b>R$ 170/mês</b> = 200 a 400 vídeos</li><li><b>R$ 440/mês</b> = 600 a 1.200 vídeos</li></ul><p>Lembrando: é você quem decide quais IAs vai usar no workflow, podendo deixar esse custo ainda mais baixo.</p></div></details>
+        <details style="order:6"><summary>Tem algum suporte que pode me ajudar caso eu tenha dúvidas?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. Temos suporte oficial via Discord caso você tenha qualquer pergunta, fique em paz em relação a isso.</p></div></details>
+        <details style="order:8"><summary>Minhas senhas ficam com alguém?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não. O Genie roda no seu PC. Você faz login numa janela separada do navegador e a IA nunca pede senha nem código no chat.</p></div></details>
+      </div>
+      <div class="faq-col">
+        <details style="order:1"><summary>O Curso ensina a criar os Ebooks e Sites?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. Dentro do curso que vem junto ao Genie é ensinado passo a passo como criar bons ebooks que vendem de verdade, inclusive como criar os sites pra vender eles e hospedar totalmente de graça.</p></div></details>
+        <details style="order:3"><summary>Roda no Mac e no Linux?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. O Genie roda no Windows, no Mac e no Linux.</p></div></details>
+        <details style="order:5"><summary>Cria vídeos em qualquer idioma?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. O Genie consegue criar vídeos em todos os idiomas.</p></div></details>
+        <details style="order:7"><summary>Funciona com quantos canais?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não existe limite. Você pode criar quantos canais quiser. Aliás, temos aulas que guiam você a criar múltiplos canais com segurança.</p></div></details>
+        <details style="order:9"><summary>Eu tenho acesso às atualizações ou tenho que pagar de novo?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Aparece um aviso no topo do seu Genie sempre que lançamos uma atualização. É só clicar e pronto, zero custo extra. Comprou uma vez, tem acesso vitalício a todas as atualizações futuras.</p></div></details>
+      </div>
     </div>
+    <div class="faq-ig rv"><p>Ficou com mais alguma dúvida? Nos chame no Instagram.</p><a class="btn btn-sec btn-ig" href="https://www.instagram.com/palhacooculto/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Chamar no Instagram</span></a></div>
   </div>
 </section>
 
@@ -996,7 +1032,7 @@ const ORIGEM = (function(){
 (function(){
   var links={}; document.querySelectorAll('.abas a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('on')}); if(links[e.target.id]) links[e.target.id].classList.add('on');}
+    if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('on')}); var k=e.target.getAttribute('data-aba')||e.target.id; if(links[k]) links[k].classList.add('on');}
   });},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('[data-aba]').forEach(function(s){io.observe(s)});
 })();
@@ -1105,6 +1141,14 @@ const ORIGEM = (function(){
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight')mostra(i+1);if(e.key==='ArrowLeft')mostra(i-1)});
   lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)mostra(i+(d<0?1:-1));x0=null});
+})();
+</script>
+<script>
+// barra de progresso da rolagem
+(function(){var el=document.querySelector('.prog');if(!el)return;var pend=false;
+  function upd(){pend=false;var h=document.documentElement,max=h.scrollHeight-innerHeight;el.style.setProperty('--p',max>0?Math.min(1,Math.max(0,scrollY/max)).toFixed(4):0)}
+  function pede(){if(!pend){pend=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);addEventListener('load',pede);upd();
 })();
 </script>
 <!-- botão flutuante: dúvidas → DM do Instagram -->
