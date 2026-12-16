@@ -128,10 +128,15 @@ p{margin:0;text-wrap:pretty}
 .fita figure{margin:0}
 .fita video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-media);background:var(--chip)}
 .fita figcaption{margin-top:var(--s2);font-size:var(--t-xs);color:var(--soft)}
-.fita .mais a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:9/16;border-radius:var(--r-media);text-decoration:none;color:var(--ink);background:radial-gradient(120% 80% at 50% 40%,rgba(57,255,106,.16),transparent 70%),var(--panel);border:1px solid rgba(57,255,106,.45);box-shadow:inset 0 0 30px rgba(57,255,106,.08);transition:border-color .2s,box-shadow .2s,transform .2s}
-.fita .mais b{font-size:clamp(2rem,3.2vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#39FF6A;text-shadow:0 0 22px rgba(57,255,106,.45)}
-.fita .mais span{font-size:var(--t-sm);color:var(--soft);font-weight:500}
-.fita .mais a:hover{border-color:#39FF6A;box-shadow:inset 0 0 40px rgba(57,255,106,.18),0 0 26px rgba(57,255,106,.25);transform:translateY(-2px)}
+@property --ma{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fita .mais a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:9/16;border-radius:var(--r-media);text-decoration:none;
+  border:2px solid transparent;background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ma),rgba(57,255,106,.18) 0%,rgba(57,255,106,.18) 50%,rgba(57,255,106,.6) 64%,#39FF6A 74%,#FFFFFF 80%,#39FF6A 86%,rgba(57,255,106,.6) 92%,rgba(57,255,106,.18) 100%) border-box;
+  box-shadow:0 0 26px rgba(57,255,106,.22);animation:mais-gira 2.6s linear infinite;transition:box-shadow .2s,transform .2s}
+@keyframes mais-gira{to{--ma:360deg}}
+.fita .mais b{font-size:clamp(2rem,3.2vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#39FF6A;text-shadow:0 0 18px rgba(57,255,106,.5)}
+.fita .mais span{font-size:var(--t-sm);color:#39FF6A;font-weight:500;opacity:.8}
+.fita .mais a:hover{animation-duration:1.1s;box-shadow:0 0 34px rgba(57,255,106,.4);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.fita .mais a{animation:none}}
 
 /* painel */
 .aba-painel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -365,7 +370,7 @@ img.tela{border:3px solid #F5F5F5 !important;border-radius:18px !important;box-s
   .tres,.passos{grid-template-columns:1fr;gap:var(--s5)}
   .quem-grid{grid-template-columns:1fr}
   .quem-grid>div+div{border-left:0;border-top:1px solid var(--line)}
-  .fita{grid-template-columns:repeat(13,58%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--s5));padding-right:var(--s5)}
+  .fita{grid-template-columns:repeat(14,58%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--s5));padding-right:var(--s5)}
   .fita figure{scroll-snap-align:start}
   .barra{display:flex}
   footer{padding-bottom:96px}
@@ -661,7 +666,8 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
         <figure><video src="estilos/55.mp4" poster="estilos/55.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Low-poly PS1"></video><figcaption>Low-poly PS1</figcaption></figure>
         <figure><video src="estilos/56.mp4" poster="estilos/56.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Minecraft"></video><figcaption>Minecraft</figcaption></figure>
         <figure><video src="estilos/73.mp4" poster="estilos/73.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Roblox"></video><figcaption>Roblox</figcaption></figure>
-        <figure class="mais"><a href="#oferta" data-cta aria-label="Mais 48 estilos no Genie"><b>+48</b><span>estilos</span></a><figcaption>e mais 48</figcaption></figure>
+        <figure><video src="estilos/52.mp4" poster="estilos/52.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stickman Suspense"></video><figcaption>Stickman Suspense</figcaption></figure>
+        <figure class="mais"><a href="#oferta" data-cta aria-label="Mais 47 estilos no Genie"><b>+47</b><span>estilos</span></a><figcaption>e mais 47</figcaption></figure>
       </div>
     <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
   </div>
