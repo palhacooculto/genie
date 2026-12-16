@@ -128,6 +128,10 @@ p{margin:0;text-wrap:pretty}
 .fita figure{margin:0}
 .fita video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-media);background:var(--chip)}
 .fita figcaption{margin-top:var(--s2);font-size:var(--t-xs);color:var(--soft)}
+.fita .mais a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:9/16;border-radius:var(--r-media);text-decoration:none;color:var(--ink);background:radial-gradient(120% 80% at 50% 40%,rgba(57,255,106,.16),transparent 70%),var(--panel);border:1px solid rgba(57,255,106,.45);box-shadow:inset 0 0 30px rgba(57,255,106,.08);transition:border-color .2s,box-shadow .2s,transform .2s}
+.fita .mais b{font-size:clamp(2rem,3.2vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#39FF6A;text-shadow:0 0 22px rgba(57,255,106,.45)}
+.fita .mais span{font-size:var(--t-sm);color:var(--soft);font-weight:500}
+.fita .mais a:hover{border-color:#39FF6A;box-shadow:inset 0 0 40px rgba(57,255,106,.18),0 0 26px rgba(57,255,106,.25);transform:translateY(-2px)}
 
 /* painel */
 .aba-painel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -361,7 +365,7 @@ img.tela{border:3px solid #F5F5F5 !important;border-radius:18px !important;box-s
   .tres,.passos{grid-template-columns:1fr;gap:var(--s5)}
   .quem-grid{grid-template-columns:1fr}
   .quem-grid>div+div{border-left:0;border-top:1px solid var(--line)}
-  .fita{grid-template-columns:repeat(14,58%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--s5));padding-right:var(--s5)}
+  .fita{grid-template-columns:repeat(13,58%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--s5));padding-right:var(--s5)}
   .fita figure{scroll-snap-align:start}
   .barra{display:flex}
   footer{padding-bottom:96px}
@@ -642,23 +646,22 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
   <div class="wrap">
     <div class="cab rv">
       <h2>O Genie consegue aprender a editar em <em>qualquer</em> estilo.<br>Você manda, ele aprende.</h2>
-      <p>Mande um vídeo de referência e ele aprende o estilo. Os 14 abaixo já vêm prontos no Genie pra você utilizar.</p>
+      <p>Mande um vídeo de referência e ele aprende o estilo. São 60 estilos que já vêm prontos no Genie pra você utilizar.</p>
     </div>
       <div class="fita">
-        <figure><video src="estilos/4.mp4" poster="estilos/4.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Dinâmico"></video><figcaption>Dinâmico</figcaption></figure>
-        <figure><video src="estilos/1.mp4" poster="estilos/1.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Colagem"></video><figcaption>Colagem</figcaption></figure>
-        <figure><video src="estilos/14.mp4" poster="estilos/14.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Sticker"></video><figcaption>Sticker</figcaption></figure>
-        <figure><video src="estilos/10.mp4" poster="estilos/10.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo 3D"></video><figcaption>3D</figcaption></figure>
-        <figure><video src="estilos/11.mp4" poster="estilos/11.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Aurora glass"></video><figcaption>Aurora glass</figcaption></figure>
-        <figure><video src="estilos/7.mp4" poster="estilos/7.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Quadro a quadro"></video><figcaption>Quadro a quadro</figcaption></figure>
-        <figure><video src="estilos/3.mp4" poster="estilos/3.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Pixel RPG"></video><figcaption>Pixel RPG</figcaption></figure>
-        <figure><video src="estilos/2.mp4" poster="estilos/2.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Cartoon 1930"></video><figcaption>Cartoon 1930</figcaption></figure>
-        <figure><video src="estilos/9.mp4" poster="estilos/9.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Sitcom sci-fi"></video><figcaption>Sitcom sci-fi</figcaption></figure>
-        <figure><video src="estilos/13.mp4" poster="estilos/13.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Livro pop-up"></video><figcaption>Livro pop-up</figcaption></figure>
-        <figure><video src="estilos/8.mp4" poster="estilos/8.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Keynote"></video><figcaption>Keynote</figcaption></figure>
-        <figure><video src="estilos/5.mp4" poster="estilos/5.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Screencast vivo"></video><figcaption>Screencast vivo</figcaption></figure>
-        <figure><video src="estilos/12.mp4" poster="estilos/12.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Terminal ASCII"></video><figcaption>Terminal ASCII</figcaption></figure>
-        <figure><video src="estilos/6.mp4" poster="estilos/6.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Backrooms"></video><figcaption>Backrooms</figcaption></figure>
+        <figure><video src="estilos/16.mp4" poster="estilos/16.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Split Motion Pro"></video><figcaption>Split Motion Pro</figcaption></figure>
+        <figure><video src="estilos/18.mp4" poster="estilos/18.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Bonecos de palito"></video><figcaption>Bonecos de palito</figcaption></figure>
+        <figure><video src="estilos/45.mp4" poster="estilos/45.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo História Animada"></video><figcaption>História Animada</figcaption></figure>
+        <figure><video src="estilos/54.mp4" poster="estilos/54.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stickman Tracing White"></video><figcaption>Stickman Tracing White</figcaption></figure>
+        <figure><video src="estilos/59.mp4" poster="estilos/59.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Anime anos 80"></video><figcaption>Anime anos 80</figcaption></figure>
+        <figure><video src="estilos/60.mp4" poster="estilos/60.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Ilha low-poly"></video><figcaption>Ilha low-poly</figcaption></figure>
+        <figure><video src="estilos/63.mp4" poster="estilos/63.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stop-motion Massinha"></video><figcaption>Stop-motion Massinha</figcaption></figure>
+        <figure><video src="estilos/69.mp4" poster="estilos/69.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stop-motion Crochê"></video><figcaption>Stop-motion Crochê</figcaption></figure>
+        <figure><video src="estilos/64.mp4" poster="estilos/64.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Stop-motion Papel"></video><figcaption>Stop-motion Papel</figcaption></figure>
+        <figure><video src="estilos/55.mp4" poster="estilos/55.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Low-poly PS1"></video><figcaption>Low-poly PS1</figcaption></figure>
+        <figure><video src="estilos/56.mp4" poster="estilos/56.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Minecraft"></video><figcaption>Minecraft</figcaption></figure>
+        <figure><video src="estilos/73.mp4" poster="estilos/73.jpg" muted loop playsinline preload="none" aria-label="Prévia do estilo Roblox"></video><figcaption>Roblox</figcaption></figure>
+        <figure class="mais"><a href="#oferta" data-cta aria-label="Mais 48 estilos no Genie"><b>+48</b><span>estilos</span></a><figcaption>e mais 48</figcaption></figure>
       </div>
     <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
   </div>
