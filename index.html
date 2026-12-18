@@ -374,32 +374,64 @@ body.ck-aberto{overflow:hidden}
 .hero .preco-mini b{font-size:1.45rem}
 @media (prefers-reduced-motion:reduce){.hero .acoes .btn-pri,.hero .acoes .btn-pri::after{animation:none}}
 
-/* relatos dos alunos */
-.relatos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4)}
-.relatos.pagina{display:block;overflow:hidden;padding:6px 0 18px;margin:-6px 0 -18px}
-.relatos .trilho{display:flex;transition:transform .65s cubic-bezier(.65,0,.35,1)}
-.relatos .pag{flex:0 0 100%;display:grid;grid-template-columns:repeat(var(--c,5),minmax(0,1fr));gap:var(--s4);align-content:start}
-.relato{padding:0;border:1px solid var(--line);border-radius:var(--r-media);overflow:hidden;background:var(--chip);cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
-.relato img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+/* relatos dos alunos: 3 grandes + um pedaço do 4º (puxa pro lado) */
+.relatos{position:relative}
+.relatos-trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--s5)) / 3.3);gap:var(--s5);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 0 18px;margin:-6px 0 -18px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 140px),rgba(0,0,0,.35));mask-image:linear-gradient(90deg,#000 calc(100% - 140px),rgba(0,0,0,.35));transition:-webkit-mask-image .3s}
+.relatos-trilho::-webkit-scrollbar{display:none}
+.relatos.fim .relatos-trilho{-webkit-mask-image:none;mask-image:none}
+.relato{scroll-snap-align:start;padding:0;border:1px solid var(--line);border-radius:var(--r-media);overflow:hidden;background:var(--chip);cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
+.relato img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .relato:hover{transform:translateY(-4px);border-color:rgba(57,255,106,.6);box-shadow:0 12px 34px -12px rgba(57,255,106,.35)}
+.relatos-seta{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#fff;font:400 30px/1 var(--f-txt);padding-bottom:4px;cursor:pointer;display:grid;place-items:center;transition:opacity .25s,background .2s,border-color .2s,transform .2s}
+.relatos-seta:hover{background:#39FF6A;border-color:#39FF6A;color:#03200C;transform:scale(1.06)}
+.relatos-seta.dir{right:14px}.relatos-seta.esq{left:-26px}
+.relatos.ini .relatos-seta.esq,.relatos.fim .relatos-seta.dir{opacity:0;pointer-events:none}
 .relatos-mais{display:flex;align-items:center;justify-content:center;gap:var(--s5);margin-top:var(--s6)}
 .relatos-mais .seta{display:inline-block;color:#39FF6A;transition:transform .2s}
 .relatos-mais .btn:hover .seta{transform:translateX(4px)}
-.relatos-pts{display:flex;gap:6px}.relatos-pts i{width:6px;height:6px;border-radius:99px;background:#3A3A3A;transition:width .3s,background .3s}.relatos-pts i.on{width:18px;background:#39FF6A}
+.relatos-pts{position:relative;width:120px;height:4px;border-radius:99px;background:#2A2A2A;overflow:hidden}
+.relatos-pts i{position:absolute;top:0;bottom:0;left:0;width:30%;border-radius:99px;background:#39FF6A;transition:left .15s linear}
 .relatos-mais .btn{background:transparent;color:var(--ink);border-color:#3A3A3A}
 .relatos-mais .btn:hover{border-color:#39FF6A;color:#39FF6A}
-.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+@media (max-width:1000px){.relatos-trilho{grid-auto-columns:calc((100% - 2 * var(--s4)) / 2.3);gap:var(--s4)}}
+@media (max-width:720px){.relatos-trilho{grid-auto-columns:78%;gap:var(--s3);margin-right:calc(-1 * var(--s5));-webkit-mask-image:none;mask-image:none}.relatos-seta{display:none}}
+
+/* estilos clicáveis */
+.fita figure:not(.mais){cursor:zoom-in}
+.fita figure:not(.mais) video{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.fita figure:not(.mais):hover video{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(57,255,106,.6),0 12px 34px -12px rgba(57,255,106,.45)}
+
+/* ampliado (estilos e relatos) + botão de compra */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;--lbh:86vh}
 .lb[hidden]{display:none}
-.lb img{max-height:92vh;max-width:92vw;width:auto;height:auto;border-radius:14px;box-shadow:0 20px 80px rgba(0,0,0,.7)}
-.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;cursor:pointer;display:grid;place-items:center;font:400 28px/1 var(--f-txt);transition:background .2s}
+.lb-palco{position:relative;display:flex;align-items:center;gap:22px}
+.lb-midia{margin:0;line-height:0;position:relative}
+.lb-midia img,.lb-midia video{display:block;height:var(--lbh);width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 20px 80px rgba(0,0,0,.7);background:#111}
+.lb-midia [hidden]{display:none}
+.lb button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;cursor:pointer;display:grid;place-items:center;font:400 28px/1 var(--f-txt);transition:background .2s,border-color .2s}
 .lb button:hover{background:rgba(57,255,106,.22);border-color:#39FF6A}
-.lb-x{top:18px;right:18px;width:46px;height:46px}
-.lb-a{top:50%;width:52px;height:52px;transform:translateY(-50%);font-size:34px!important;padding-bottom:4px}
-.lb-p{left:max(16px,calc(50% - 46vh*9/16 - 84px))}.lb-n{right:max(16px,calc(50% - 46vh*9/16 - 84px))}
+.lb-x{position:absolute;top:18px;right:18px;width:46px;height:46px;z-index:3}
+.lb-a{flex:none;width:52px;height:52px;font-size:34px!important;padding-bottom:4px}
 .lb-c{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:13px;color:#8C8C8C}
-@media (max-width:1000px){.relatos{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:720px){.relatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.relatos .pag{gap:var(--s3)}
-  .lb-a{top:auto;bottom:14px;transform:none}.lb-p{left:16px}.lb-n{right:16px}.lb img{max-height:80vh}}
+.lb-cta{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;width:310px}
+.lb-tit{margin:0;font-size:1.75rem;font-weight:800;line-height:1.12;letter-spacing:-.025em;color:#fff}
+.lb-tit em{font-style:normal;color:#39FF6A}
+.lb .lb-btn{background:#39FF6A;color:#03200C;font-size:1.2rem;font-weight:700;padding:19px 36px;gap:12px;white-space:nowrap;text-decoration:none;
+  animation:btn-verde 3.2s ease-in-out infinite;box-shadow:0 0 0 1px rgba(57,255,106,.5),0 0 26px rgba(57,255,106,.45)}
+.lb .lb-btn:hover{background:#5CFF85;transform:translateY(-2px) scale(1.03)}
+.lb .lb-btn::after{animation:feixe 3.2s ease-in-out infinite;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 70%,transparent)}
+.lb .lb-btn .seta{display:inline-block;transition:transform .2s}.lb .lb-btn:hover .seta{transform:translateX(4px)}
+.lb-preco{font-size:1rem;color:var(--soft)}.lb-preco b{color:#fff;font-weight:700}
+.lb-cta .sp{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 0 4px #39FF6A)}
+@media (max-width:720px){
+  .lb{flex-direction:column;gap:16px;padding:60px 14px 22px;--lbh:min(60vh,140vw)}
+  .lb .lb-a{display:none}
+  .lb-c{top:28px;bottom:auto;left:20px;transform:none}
+  .lb-cta{width:100%;align-items:center;text-align:center;gap:12px;flex-direction:column}
+  .lb-tit{font-size:1.15rem;max-width:none;text-align:center}
+  .lb .lb-btn{font-size:1.1rem;padding:17px 30px}
+}
 /* barra de progresso da rolagem: branca com reflexo correndo e ponta brilhando */
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;--p:0}
 .prog i{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0);
@@ -743,7 +775,8 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
       <h2>Qual o resultado de quem usa o Genie?<br>Relatos reais dos alunos.</h2>
       <p>Prints que os alunos mandaram na comunidade. Clique em um relato pra ver inteiro.</p>
     </div>
-    <div class="relatos rv">
+    <div class="relatos rv ini">
+      <div class="relatos-trilho">
       <button class="relato" type="button" data-i="0"><img src="relatos/4.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
       <button class="relato" type="button" data-i="1"><img src="relatos/3.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
       <button class="relato" type="button" data-i="2"><img src="relatos/5.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
@@ -786,13 +819,15 @@ body.bf .barra{border-top:2px solid var(--neon);box-shadow:0 -10px 30px -10px rg
       <button class="relato" type="button" data-i="39"><img src="relatos/30.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
       <button class="relato" type="button" data-i="40"><img src="relatos/31.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
       <button class="relato" type="button" data-i="41"><img src="relatos/33.webp?v=2" width="720" height="1280" loading="lazy" alt="Relato de aluno do Genie"></button>
+      </div>
+      <button class="relatos-seta esq" type="button" aria-label="Relatos anteriores">‹</button><button class="relatos-seta dir" type="button" aria-label="Mais relatos">›</button>
     </div>
-    <div class="relatos-mais rv"><span class="relatos-pts" aria-hidden="true"></span><button class="btn btn-sec" type="button" id="relatos-mais">Ver mais relatos <span class="seta" aria-hidden="true">→</span></button></div>
+    <div class="relatos-mais rv"><span class="relatos-pts" aria-hidden="true"><i></i></span><button class="btn btn-sec" type="button" id="relatos-mais">Ver mais relatos <span class="seta" aria-hidden="true">→</span></button></div>
     <div class="mini-cta rv"><a class="btn btn-mini" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="mini-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="mini-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b> <em class="bf-chip">-20% Black Friday</em></span></div>
   </div>
 </section>
 
-<div class="lb" id="lb" hidden><button class="lb-x" type="button" aria-label="Fechar">×</button><button class="lb-a lb-p" type="button" aria-label="Anterior">‹</button><img alt="Relato de aluno do Genie"><button class="lb-a lb-n" type="button" aria-label="Próximo">›</button><span class="lb-c mono"></span></div>
+<div class="lb" id="lb" hidden><button class="lb-x" type="button" aria-label="Fechar">×</button><div class="lb-palco"><button class="lb-a lb-p" type="button" aria-label="Anterior">‹</button><figure class="lb-midia"><img alt="Relato de aluno do Genie"><video muted loop playsinline hidden></video></figure><button class="lb-a lb-n" type="button" aria-label="Próximo">›</button></div><div class="lb-cta"><p class="lb-tit"></p><a class="btn btn-pri lb-btn" href="#oferta" data-cta><span>Quero o Genie</span> <span class="seta" aria-hidden="true">→</span></a><span class="lb-preco so-normal"><b><small class="x12">12x</small>R$97</b> · acesso vitalício</span><span class="lb-preco so-bf"><span class="bf-risco">12x R$97</span> <b class="bf-novo"><small class="x12">12x</small>R$77,60</b></span></div><span class="lb-c mono"></span></div>
 <section class="bloco" id="ideias" data-aba>
   <div class="wrap">
     <div class="cab rv">
@@ -1108,36 +1143,51 @@ const ORIGEM = (function(){
 </script>
 
 <script>
-// relatos: ver mais + ampliar
+// relatos: trilho com 3 grandes + pedaço do 4º
 (function(){
-  var g=document.querySelector('.relatos');if(!g)return;
-  var bt=document.getElementById('relatos-mais'),lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.lb-c');
-  var it=[].slice.call(g.querySelectorAll('.relato')),i=0,x0=null;
-  // carrossel: páginas de 10 (5 col), 8 (4 col) ou 6 (2 col); o botão passa pro lado e volta pro início no fim
-  var pts=document.querySelector('.relatos-pts'),tr=document.createElement('div'),pg=0,np=1,cols=0;tr.className='trilho';
-  function monta(){
-    var w=innerWidth,c=w<=720?2:w<=1000?4:5;if(c===cols)return;cols=c;var por=c===2?6:c*2;
-    tr.innerHTML='';np=Math.ceil(it.length/por);
-    for(var p=0;p<np;p++){var d=document.createElement('div');d.className='pag';d.style.setProperty('--c',c);
-      it.slice(p*por,(p+1)*por).forEach(function(b){d.appendChild(b)});tr.appendChild(d)}
-    if(!tr.parentNode){g.appendChild(tr);g.classList.add('pagina')}
-    pts.innerHTML=new Array(np+1).join('<i></i>');vai(Math.min(pg,np-1));
-  }
-  function vai(k){pg=(k+np)%np;tr.style.transform='translateX('+(-100*pg)+'%)';
-    [].forEach.call(pts.children,function(e,j){e.classList.toggle('on',j===pg)});
-    [].forEach.call(tr.children,function(e,j){e.setAttribute('aria-hidden',j!==pg);e.querySelectorAll('button').forEach(function(b){b.tabIndex=j===pg?0:-1})});
-    var prox=tr.children[(pg+1)%np];if(prox)prox.querySelectorAll('img').forEach(function(m){m.loading='eager'});}
-  monta();addEventListener('resize',monta);
-  bt.addEventListener('click',function(){vai(pg+1)});
-  var sx=null;g.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  g.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)vai(pg+(d<0?1:-1));sx=null});
-  function mostra(k){i=(k+it.length)%it.length;im.src=it[i].querySelector('img').src;ct.textContent=(i+1)+' / '+it.length}
-  function fecha(){lb.hidden=true;document.documentElement.style.overflow=''}
-  it.forEach(function(b,k){b.addEventListener('click',function(){mostra(k);lb.hidden=false;document.documentElement.style.overflow='hidden'})});
+  var R=document.querySelector('.relatos');if(!R)return;
+  var tr=R.querySelector('.relatos-trilho'),bar=document.querySelector('.relatos-pts i'),bt=document.getElementById('relatos-mais');
+  function passo(){var a=tr.children[0],b=tr.children[1];return b.getBoundingClientRect().left-a.getBoundingClientRect().left}
+  function quantos(){return Math.max(1,Math.floor((tr.clientWidth+8)/passo()))}
+  function anda(d){var max=tr.scrollWidth-tr.clientWidth;
+    if(d>0&&tr.scrollLeft>=max-4){tr.scrollTo({left:0});return}
+    tr.scrollBy({left:d*quantos()*passo()})}
+  function upd(){var max=tr.scrollWidth-tr.clientWidth,p=max>0?tr.scrollLeft/max:0,w=Math.min(1,tr.clientWidth/tr.scrollWidth);
+    bar.style.width=(w*100)+'%';bar.style.left=(p*(1-w)*100)+'%';
+    R.classList.toggle('ini',tr.scrollLeft<4);R.classList.toggle('fim',tr.scrollLeft>=max-4)}
+  tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  R.querySelector('.relatos-seta.dir').onclick=function(){anda(1)};
+  R.querySelector('.relatos-seta.esq').onclick=function(){anda(-1)};
+  bt.addEventListener('click',function(){anda(1)});
+  // o cortado pela borda não abre: puxa o trilho pra ele
+  window.relatoCortado=function(b){var t=tr.getBoundingClientRect(),r=b.getBoundingClientRect();
+    if(r.right>t.right+4){anda(1);return true}if(r.left<t.left-4){anda(-1);return true}return false};
+})();
+
+// ampliar estilos e relatos + botão de compra
+(function(){
+  var lb=document.getElementById('lb');if(!lb)return;
+  var im=lb.querySelector('.lb-midia img'),vd=lb.querySelector('.lb-midia video'),ct=lb.querySelector('.lb-c'),tit=lb.querySelector('.lb-tit');
+  var fig=[].slice.call(document.querySelectorAll('.fita figure:not(.mais)')),rel=[].slice.call(document.querySelectorAll('.relato'));
+  var G={estilos:fig.map(function(f){var v=f.querySelector('video');return{v:v.getAttribute('src'),p:v.getAttribute('poster'),n:f.querySelector('figcaption').textContent}}),
+         relatos:rel.map(function(b){return{i:b.querySelector('img').getAttribute('src')}})};
+  var g='relatos',i=0,x0=null;
+  function mostra(k){var L=G[g];i=(k+L.length)%L.length;var o=L[i];
+    if(o.v){im.hidden=true;vd.hidden=false;vd.poster=o.p;vd.src=o.v;var p=vd.play();if(p&&p.catch)p.catch(function(){});
+      tit.innerHTML='O estilo <em>'+o.n+'</em> já vem pronto no Genie.'}
+    else{vd.pause();vd.removeAttribute('src');vd.hidden=true;im.hidden=false;im.src=o.i;
+      tit.innerHTML='O próximo relato pode ser <em>o seu</em>.'}
+    ct.textContent=(i+1)+' / '+L.length}
+  function abre(gr,k){g=gr;mostra(k);lb.hidden=false;document.documentElement.style.overflow='hidden'}
+  function fecha(){lb.hidden=true;vd.pause();document.documentElement.style.overflow=''}
+  window.genieLb={abre:abre,fecha:fecha};
+  fig.forEach(function(f,k){f.addEventListener('click',function(){abre('estilos',k)})});
+  rel.forEach(function(b,k){b.addEventListener('click',function(){if(window.relatoCortado&&relatoCortado(b))return;abre('relatos',k)})});
   lb.querySelector('.lb-p').onclick=function(e){e.stopPropagation();mostra(i-1)};
   lb.querySelector('.lb-n').onclick=function(e){e.stopPropagation();mostra(i+1)};
   lb.querySelector('.lb-x').onclick=fecha;
-  lb.addEventListener('click',function(e){if(e.target===lb)fecha()});
+  lb.querySelector('.lb-btn').addEventListener('click',fecha);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-palco'))fecha()});
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight')mostra(i+1);if(e.key==='ArrowLeft')mostra(i-1)});
   lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)mostra(i+(d<0?1:-1));x0=null});
@@ -1164,6 +1214,7 @@ const ORIGEM = (function(){
     b.addEventListener('mouseenter',function(){quente=c});b.addEventListener('mouseleave',function(){quente=null});}
   document.querySelectorAll('.mini-cta').forEach(function(c){liga(c,c.querySelector('.btn-mini'),1)});
   var ha=document.querySelector('.hero .acoes');if(ha)liga(ha,ha.querySelector('.btn-pri'),1.35);
+  var lc=document.querySelector('.lb-cta');if(lc)liga(lc,lc.querySelector('.lb-btn'),1.2);
   setInterval(function(){
     if(document.hidden)return;tk++;
     vis.forEach(function(c){
